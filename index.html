@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Children's Day!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Define some color variables */
+            --primary-color: #2ecc71; 
+            --secondary-color: #f39c12; 
+            --background-start: #ffc87c;
+            --background-end: #b3e0ff;
+            --font-color: #34495e;
+            --header-color: #e74c3c;
+        }
+
+        body {
+            font-family: 'Chewy', cursive, 'Comic Sans MS', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(to bottom right, var(--background-start), var(--background-end));
+            overflow-x: hidden; 
+        }
+
+        /* ---------------------------------- */
+        /* --- 1. HEADER & FLOWER BUTTON --- */
+        /* ---------------------------------- */
+        header {
+            width: 100%;
+            text-align: center;
+            padding: 15px 0;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative; 
+            z-index: 100;
+        }
+
+        h1 {
+            color: var(--header-color);
+            font-size: 2em;
+            text-shadow: 2px 2px #fff;
+            margin: 0;
+        }
+
+        /* Flower Button Styling (Fixed on the BOTTOM CENTER) */
+        #cascade-flower-button {
+            position: fixed;
+            bottom: 20px; 
+            left: 50%;
+            transform: translateX(-50%); 
+            
+            background-color: #f1c40f; 
+            border: 3px solid #e67e22;
+            border-radius: 50%;
+            width: 60px; 
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 101; 
+            font-size: 30px; 
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            -webkit-tap-highlight-color: transparent; 
+        }
+
+        #cascade-flower-button:active {
+            transform: translateX(-50%) scale(0.9);
+            background-color: #f39c12;
+        }
+
+        /* ---------------------------------- */
+        /* --- 2. MAIN CONTENT (NEHRU) --- */
+        /* ---------------------------------- */
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+            margin-top: 30px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            max-width: 90%;
+            margin-bottom: 90px; 
+        }
+
+        #nehru-icon {
+            width: 120px; 
+            height: 120px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(46, 204, 113, 0.7);
+            border: 5px solid var(--primary-color);
+            transition: transform 0.3s ease;
+            object-fit: cover;
+        }
+
+        #nehru-icon:hover {
+            transform: scale(1.05);
+        }
+
+        .icon-label {
+            margin-top: 15px;
+            color: var(--font-color);
+            font-weight: bold;
+            font-size: 1.1em;
+            text-align: center;
+        }
+
+        /* ---------------------------------- */
+        /* --- 3. MODAL & ACTIVITIES --- */
+        /* ---------------------------------- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 102; 
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto; 
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            max-height: 90vh; 
+            overflow-y: auto;
+        }
+
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .close-button:hover, .close-button:focus {
+            color: var(--header-color);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .activity-link {
+            display: block;
+            padding: 15px;
+            margin: 15px 0;
+            background-color: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.3s, transform 0.2s;
+            font-size: 1.2em;
+        }
+
+        .activity-link:hover {
+            background-color: #e67e22;
+            transform: translateY(-2px);
+        }
+
+        /* Quiz Styles */
+        .quiz-option {
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid #3498db;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            text-align: left;
+        }
+        
+        .quiz-option:hover { background-color: #eaf6ff; }
+        .correct { background-color: #2ecc71 !important; color: white; font-weight: bold; }
+        .incorrect { background-color: #e74c3c !important; color: white; font-weight: bold; }
+        #quiz-result { margin-top: 20px; font-size: 1.3em; color: var(--font-color); font-weight: bold; }
+        
+        /* Quote Styles */
+        .quote {
+            font-style: italic;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #ecf0f1;
+            border-left: 5px solid var(--primary-color);
+            font-size: 1.1em;
+            color: #2c3e50;
+        }
+
+        /* ---------------------------------- */
+        /* --- 4. FLOWER CASCADE ANIMATION --- */
+        /* ---------------------------------- */
+        .flower {
+            position: absolute;
+            font-size: 20px;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px); opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        /* --- Desktop adjustments --- */
+        @media (min-width: 600px) {
+            h1 { font-size: 3em; }
+            #nehru-icon { width: 150px; height: 150px; } 
+            #cascade-flower-button { width: 70px; height: 70px; font-size: 35px; bottom: 30px; }
+            .container { margin-bottom: 120px; } 
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <h1>🎉 Happy Children's Day! 🎈</h1>
+    </header>
+
+    <div class="container">
+        <img id="nehru-icon" 
+             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJ8siS8d8TmuEIrB0geKatGcDim4OqVizMLw&s" 
+            
+             title="Click for Activities!">
+        <p class="icon-label">Click Chacha Nehru for Fun Activities!</p>
+    </div>
+
+    <button id="cascade-flower-button" title="Click for a shower of flowers!">🌸</button>
+
+    <div id="mainModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('mainModal')">&times;</span>
+            <h2>Children's Day Fun!</h2>
+            <a href="#" class="activity-link" onclick="openSubModal('visionModal'); return false;">📖 Nehru's Vision for Children</a>
+            <a href="#" class="activity-link" onclick="openSubModal('craftModal'); return false;">🎨 Nehru Craft Idea</a>
+            <a href="#" class="activity-link" onclick="openSubModal('quizModal'); return false;">🧩 Fun Quiz!</a>
+        </div>
+    </div>
+    
+    <div id="visionModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('visionModal', true)">&times;</span>
+            <h2>Nehru's Vision for Children</h2>
+            <div class="quote">
+                “The children of today will make the India of tomorrow. The way we bring them up will determine the future of the country.”
+            </div>
+            <p style="font-size: 0.9em;">— Pandit Jawaharlal Nehru</p>
+        </div>
+    </div>
+
+    <div id="craftModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('craftModal', true)">&times;</span>
+            <h2>🎨 Chacha Nehru's Rose Craft 🌹</h2>
+            <h3>Materials:</h3>
+            <p>Red or Pink paper (or tissue paper), green straw or pipe cleaner, glue/tape, scissors.</p>
+            <h3>Instructions:</h3>
+            <p>1. Cut a large spiral shape from red or pink paper.</p>
+            <p>2. Starting from the outside, slowly roll the paper around the green straw/pipe cleaner (the stem).</p>
+            <p>3. Secure the end with glue or tape to create a beautiful, blooming rose!</p>
+        </div>
+    </div>
+    
+    <div id="quizModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('quizModal', true)">&times;</span>
+            <h2>🧩 Fun Quiz: Test Your Knowledge!</h2>
+            <p><strong>1. What nickname did children use to call Jawaharlal Nehru?</strong></p>
+            <div class="quiz-option q1" data-answer="incorrect">A. Papa Ji</div>
+            <div class="quiz-option q1" data-answer="correct">B. Chacha Nehru</div>
+            <div class="quiz-option q1" data-answer="incorrect">C. Bapu</div>
+            
+            <p style="margin-top: 20px;"><strong>2. What flower did he often wear on his coat?</strong></p>
+            <div class="quiz-option q2" data-answer="incorrect">A. Marigold</div>
+            <div class="quiz-option q2" data-answer="correct">B. Rose</div>
+            <div class="quiz-option q2" data-answer="incorrect">C. Lotus</div>
+            
+            <div id="quiz-result">Click an answer to see if you are right!</div>
+        </div>
+    </div>
+
+    <script>
+        // --- Setup Variables ---
+        const nehruIcon = document.getElementById('nehru-icon');
+        const mainModal = document.getElementById('mainModal');
+        const cascadeButton = document.getElementById('cascade-flower-button');
+        const quizOptions = document.querySelectorAll('#quizModal .quiz-option');
+        const quizResult = document.getElementById('quiz-result');
+
+        // --- Modal Control Functions ---
+        function openSubModal(id) {
+            closeModal('mainModal'); // Close main menu
+            const subModal = document.getElementById(id);
+            subModal.style.display = 'flex'; // Use flex to center the content
+        }
+
+        function closeModal(id, reopenMain = false) {
+            document.getElementById(id).style.display = 'none';
+            if (reopenMain) {
+                // Reset quiz answers when returning to the main menu
+                quizOptions.forEach(opt => opt.classList.remove('correct', 'incorrect'));
+                quizResult.textContent = 'Click an answer to see if you are right!';
+                
+                document.getElementById('mainModal').style.display = 'flex';
+            }
+        }
+
+        // Open Main Modal when Nehru's image is clicked
+        nehruIcon.onclick = function() {
+            mainModal.style.display = "flex";
+        }
+
+        // Close Modal when clicking outside of it (for all modals)
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+                // If closing a sub-modal by click outside, reset to main menu state
+                if (event.target.id !== 'mainModal') {
+                    // Check if the closed modal was a sub-modal (not the main menu itself)
+                    // If so, reopen the main menu.
+                    if (document.getElementById(event.target.id).closest('.modal-content')) {
+                         document.getElementById('mainModal').style.display = 'flex';
+                    }
+                }
+            }
+        }
+        
+        // --- Quiz Logic ---
+        quizOptions.forEach(option => {
+            option.onclick = function() {
+                const questionClass = this.classList.contains('q1') ? 'q1' : 'q2';
+                const relatedOptions = document.querySelectorAll(`.${questionClass}`);
+                
+                // Check if the question has already been answered
+                let answered = false;
+                relatedOptions.forEach(opt => {
+                    if (opt.classList.contains('correct') || opt.classList.contains('incorrect')) {
+                        answered = true;
+                    }
+                });
+                if (answered) return;
+                
+                // Process answer
+                if (option.dataset.answer === 'correct') {
+                    option.classList.add('correct');
+                } else {
+                    option.classList.add('incorrect');
+                    // Highlight the correct answer
+                    relatedOptions.forEach(opt => {
+                        if (opt.dataset.answer === 'correct') {
+                            opt.classList.add('correct');
+                        }
+                    });
+                }
+                
+                // Check if all questions are answered to update final result message
+                const q1Answered = document.querySelectorAll('.q1.correct, .q1.incorrect').length > 0;
+                const q2Answered = document.querySelectorAll('.q2.correct, .q2.incorrect').length > 0;
+                
+                if (q1Answered && q2Answered) {
+                    const totalCorrect = document.querySelectorAll('.correct:not(.incorrect)').length;
+                    quizResult.style.color = totalCorrect === 2 ? '#2ecc71' : '#e74c3c';
+                    quizResult.textContent = `You got ${totalCorrect} out of 2 questions correct! Keep learning!`;
+                } else {
+                    quizResult.textContent = 'Click an answer to see if you are right!';
+                }
+            }
+        });
+
+
+        // --- Cascading Flower Animation Logic ---
+
+        const flowerEmojis = ['🌷', '🌸', '🌼', '🌻', '🌹', '🌺'];
+        const numFlowers = 30; 
+        const duration = 5; 
+
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.classList.add('flower');
+            
+            flower.textContent = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.fontSize = Math.random() * 20 + 10 + 'px';
+            flower.style.animationDuration = Math.random() * 3 + duration + 's'; 
+            flower.style.animationDelay = Math.random() * 1 + 's'; 
+
+            document.body.appendChild(flower);
+
+            setTimeout(() => {
+                flower.remove();
+            }, (duration + 3) * 1000);
+        }
+
+        cascadeButton.onclick = function() {
+            for (let i = 0; i < numFlowers; i++) {
+                createFlower();
+            }
+        }
+    </script>
+
+</body>
+</html>
